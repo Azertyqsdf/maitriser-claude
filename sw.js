@@ -1,11 +1,11 @@
-/* Maîtriser Claude : copie locale du cours pour l'utiliser hors connexion. Version 63c9a815aa */
+/* Maîtriser Claude : copie locale du cours pour l'utiliser hors connexion. Version 77e626fd93 */
 'use strict';
-var CACHE = 'maitriser-claude-63c9a815aa';
+var CACHE = 'maitriser-claude-77e626fd93';
 var CORE = ["./", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/favicon-32.png"];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE)
-    .then(function (cache) { return cache.addAll(CORE); })
+    .then(function (cache) { return cache.addAll(CORE.map(function (u) { return new Request(u, { cache: 'reload' }); })); })
     .then(function () { return self.skipWaiting(); }));
 });
 
